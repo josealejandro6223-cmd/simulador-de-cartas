@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberSim - Arena 1 vs 1</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Cyber Arena 1 vs 1</h1>
+    <p class="subtitulo" id="texto-subtitulo">Fase 1: Selecciona a tus Combatientes</p>
+  </header>
+
+  <section id="pantalla-seleccion" class="pantalla-seleccion">
+    <h2>Selección de Rostros (10 Disponibles)</h2>
+    <p class="instruccion">Haz clic en un personaje para tu héroe y luego en otro para tu rival.</p>
+    
+    <div id="grid-seleccion" class="grid-seleccion"></div>
+
+    <div class="resumen-seleccion">
+      <div class="slot-seleccion">
+        <span>Tu Jugador:</span>
+        <strong id="nombre-jugador-sel">Ninguno</strong>
+      </div>
+      <div class="slot-seleccion">
+        <span>Tu Rival:</span>
+        <strong id="nombre-enemigo-sel">Ninguno</strong>
+      </div>
+    </div>
+
+    <button id="btn-confirmar" class="btn btn-atacar" disabled>Confirmar Combate</button>
+  </section>
+
+  <main id="pantalla-combate" class="tablero oculto">
+    <section class="bando bando-jugador">
+      <h2>Escuadron Alfa</h2>
+      <div id="equipo-jugador" class="contenedor-cartas"></div>
+    </section>
+
+    <section class="bando bando-enemigo">
+      <h2>Escuadron Omega</h2>
+      <div id="equipo-enemigo" class="contenedor-cartas"></div>
+    </section>
+  </main>
+
+  <section id="panel-control" class="panel-control oculto">
+    <div class="acciones">
+      <button id="btn-atacar" class="btn btn-atacar">Iniciar Ataque</button>
+      <button id="btn-reiniciar" class="btn btn-reiniciar">Volver a Seleccionar</button>
+    </div>
+
+    <div class="log-container">
+      <h3>Registro de Datos</h3>
+      <div id="log-combate" class="log"></div>
+    </div>
+  </section>
+
+  <script src="index.js"></script>
+</body>
+</html>
