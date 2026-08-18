@@ -3,59 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CyberSim - Arena 1 vs 1</title>
+  <title>Cyber Arena</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header>
-    <h1>Cyber Arena 1 vs 1</h1>
-    <p class="subtitulo" id="texto-subtitulo">Fase 1: Selecciona a tus Combatientes</p>
+    <h1>CYBER ARENA</h1>
+    <p id="texto-subtitulo">FASE 0: SELECCIONA EL MODO DE JUEGO</p>
   </header>
 
-  <section id="pantalla-seleccion" class="pantalla-seleccion">
-    <h2>Selección de Rostros (10 Disponibles)</h2>
-    <p class="instruccion">Haz clic en un personaje para tu héroe y luego en otro para tu rival.</p>
-    
-    <div id="grid-seleccion" class="grid-seleccion"></div>
-
-    <div class="resumen-seleccion">
-      <div class="slot-seleccion">
-        <span>Tu Jugador:</span>
-        <strong id="nombre-jugador-sel">Ninguno</strong>
+  <main>
+    <section id="pantalla-modo" class="pantalla">
+      <h2>Elige el Modo de Batalla</h2>
+      <div class="botones-modo">
+        <button onclick="seleccionarModo(1)">DUELO 1 VS 1</button>
+        <button onclick="seleccionarModo(2)">DUELO 2 VS 2</button>
+        <button onclick="seleccionarModo(3)">DUELO 3 VS 3</button>
       </div>
-      <div class="slot-seleccion">
-        <span>Tu Rival:</span>
-        <strong id="nombre-enemigo-sel">Ninguno</strong>
-      </div>
-    </div>
-
-    <button id="btn-confirmar" class="btn btn-atacar" disabled>Confirmar Combate</button>
-  </section>
-
-  <main id="pantalla-combate" class="tablero oculto">
-    <section class="bando bando-jugador">
-      <h2>Escuadron Alfa</h2>
-      <div id="equipo-jugador" class="contenedor-cartas"></div>
     </section>
 
-    <section class="bando bando-enemigo">
-      <h2>Escuadron Omega</h2>
-      <div id="equipo-enemigo" class="contenedor-cartas"></div>
+    <section id="pantalla-seleccion" class="pantalla oculto">
+      <h2>Selección de Rostros (10 Disponibles)</h2>
+      <p class="instruccion">Haz clic en los personajes para tu equipo y luego para tu rival</p>
+      
+      <div class="panel-resumen-seleccion">
+        <div><strong>Escuadrón Alfa:</strong> <span id="nombre-jugador-sel">Esperando selección...</span></div>
+        <div><strong>Escuadrón Omega:</strong> <span id="nombre-enemigo-sel">Esperando selección...</span></div>
+      </div>
+
+      <div id="grid-seleccion" class="grid-seleccion"></div>
+
+      <button id="btn-confirmar" disabled>CONFIRMAR Y COMBATIR</button>
+    </section>
+
+    <section id="pantalla-combate" class="pantalla oculto">
+      <div class="arena">
+        <div class="bando bando-alfa">
+          <h2>ESCUADRÓN ALFA</h2>
+          <div id="equipo-jugador" class="contenedor-cartas"></div>
+        </div>
+
+        <div class="bando bando-omega">
+          <h2>ESCUADRÓN OMEGA</h2>
+          <div id="equipo-enemigo" class="contenedor-cartas"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-control" class="panel-control oculto">
+      <div class="acciones">
+        <button id="btn-atacar">INICIAR ATAQUE</button>
+        <button id="btn-reiniciar">VOLVER A SELECCIONAR</button>
+      </div>
+      <div class="log-box">
+        <label for="log-combate">REGISTRO DE DATOS</label>
+        <textarea id="log-combate" readonly></textarea>
+      </div>
     </section>
   </main>
-
-  <section id="panel-control" class="panel-control oculto">
-    <div class="acciones">
-      <button id="btn-atacar" class="btn btn-atacar">Iniciar Ataque</button>
-      <button id="btn-reiniciar" class="btn btn-reiniciar">Volver a Seleccionar</button>
-    </div>
-
-    <div class="log-container">
-      <h3>Registro de Datos</h3>
-      <div id="log-combate" class="log"></div>
-    </div>
-  </section>
 
   <script src="index.js"></script>
 </body>
